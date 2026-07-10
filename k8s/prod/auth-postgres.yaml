@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: auth-postgres
-  namespace: igaming-dev
+  namespace: igaming-master
 spec:
   replicas: 1
   selector:
@@ -34,3 +34,16 @@ spec:
         - name: auth-postgres-data
           persistentVolumeClaim:
             claimName: auth-postgres-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-postgres
+  namespace: igaming-master
+spec:
+  selector:
+    app: auth-postgres
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432

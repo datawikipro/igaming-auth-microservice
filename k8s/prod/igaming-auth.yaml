@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: igaming-auth-microservice
-  namespace: igaming-dev
+  namespace: igaming-master
   labels:
     app: igaming-auth-microservice
 spec:
@@ -84,14 +84,14 @@ spec:
             periodSeconds: 10
             failureThreshold: 3
       imagePullSecrets:
-        - name: ghcr-secret
+        - name: regcred
 ---
 # Service named carrier-auth so existing bot/portal keep working without changes
 apiVersion: v1
 kind: Service
 metadata:
   name: carrier-auth
-  namespace: igaming-dev
+  namespace: igaming-master
 spec:
   selector:
     app: igaming-auth-microservice
